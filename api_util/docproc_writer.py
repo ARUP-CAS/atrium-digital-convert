@@ -201,10 +201,29 @@ def _union(boxes: Sequence[Sequence[float]]) -> Optional[List[float]]:
 
 
 def _placer(page: DigitalPage) -> Callable[[Sequence[float]], List[float]]:
-    """Puts a reader's box on the displayed page (D28): the page's frame, else as read."""
+    """Puts a reader's box on the displayed page (D28): the page's frame, else as read; then clipped
+    to the page. Text can start beyond an edge (outside the CropBox, or left of the MediaBox), and
+    docproc 1.1 has no negative coordinate: the box keeps the part the page shows, the text stays
+    whole. A page of unknown size is not clipped."""
     if page.frame is None or page.frame.is_identity:
-        return lambda box: [float(v) for v in box]
-    return page.frame.to_display
+        to_display: Callable[[Sequence[float]], List[float]] = lambda box: [float(v) for v in box]  # noqa: E731
+    else:
+        to_display = page.frame.to_display
+    width, height = page.frame.size if page.frame is not None else (page.width, page.height)
+    if not (width and height):
+        return to_display
+    width, height = float(width), float(height)
+
+    def place(box: Sequence[float]) -> List[float]:
+        x0, y0, x1, y1 = to_display(box)
+        return [
+            min(max(x0, 0.0), width),
+            min(max(y0, 0.0), height),
+            min(max(x1, 0.0), width),
+            min(max(y1, 0.0), height),
+        ]
+
+    return place
 
 
 def _line(line: DigitalLine, place: Callable[[Sequence[float]], List[float]]) -> Dict[str, Any]:

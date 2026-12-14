@@ -2262,3 +2262,18 @@ Documentation only; no code, test or configuration change.
 * **Open, for the meeting (not GitHub):** whether 1.1 should cover documents without geometry (#17).
 * **Tests:** the fast lane is green; `tests/test_docproc_writer.py` pins the copy's digest and the flow profile.
 * **Also:** the hub's shared modules re-vendored (docproc 1.1's page selection, the `docproc-atr` stand-in name).
+
+## 2026-12-15 — docproc 1.1: boxes clipped to the page
+
+* **Found (the cluster checks of 12-14, `cf28aaf`):** one of Dana's 15 PDFs (401 pages) failed with exit 1, the 14
+  others did not. A line that starts beyond an edge of the displayed page (outside the CropBox, or left of the
+  MediaBox) is placed with a negative coordinate, and the draft's `BBox` has `minimum: 0`. The 1.0 proposal schema
+  allowed it, so the strict check of 1.1 (`validate(strict=True)` for a PDF) made the document fail.
+* **Built (not pushed):** `docproc_writer._placer` clips every box it places (lines, blocks, figures, figure text,
+  tables) to the displayed page. The text stays whole and `bboxPrecision` stays `measured`. A page of unknown size
+  is not clipped. The schema README says so.
+* **Tests:** `tests/test_docproc_coordinates.py`: a word left of the CropBox, left of the MediaBox, above the page,
+  and left of the CropBox on a page turned by `/Rotate 90`. The four fail without the fix (`DocprocError`). The fast
+  lane gives 1010 passed, 26 skipped here (1006 and the same skips without the fix); ruff is clean.
+* **To confirm on the cluster:** that the document's log names this error (the JSON path of a `bbox`), then its
+  docproc and the 11 December totals (599 by the page rule, 605 with the document rule).
