@@ -14,7 +14,7 @@
 > tagged, not released; then **v2.0.1-beta** (12-02) and **v2.0.2-beta** (12-04). `test` = `main` = `ed89a87`: the
 > research split (#28, #29), unreleased until 2.1.0-beta, and a merge of an older history; `research` holds the
 > experiments and takes the files `test` updated by name at each tag release. Hub workflows pinned to `0ba471d` (`v1`).
-> Latest entry: 2026-12-10, second round (#5: Dana's open points and the 15-PDF residues; the cluster job; not pushed)._
+> Latest entry: 2026-12-18 (the chain on `test` after #50 and #51; `research` synced, #52)._
 >
 > _The header below is the llm-enrich timeline's, kept as it was on 2026-09-26:_
 
@@ -2320,3 +2320,18 @@ Documentation only; no code, test or configuration change.
 * **Logs:** `5.*` (motyc's answer; the engines verdict; the rule off settled), `doc-schema-v2.plan.md`, the #5 export.
 * **Checked:** 1138 passed, 6 skipped (the 12 vendored-parity tests run with sibling checkouts; 18 skips without, the
   ceiling); ruff clean. **Not pushed;** `git rm` of the two flow files is listed with the delivery.
+
+## 2026-12-18 — the chain on `test` after #50 and #51; `research` synced
+
+* **Merged:** #51 (`test-schema-adapt`, 12-17: docproc 1.1 at `7ce06fc`, `bboxPrecision: absent`, the shared
+  `atrium_assemble.py`) and #52 (12-17 21:02, `d100a6c`: `research` aligned with `test` at `a941eaf`, #50 and #51
+  ported; the light engine's output is the same on both).
+* **Cluster run 7696912** (12-18, `a941eaf`, every stage; the hub's cluster job): #50 holds on all 64 rotated,
+  cropped and UserUnit page-variants (page size equals the displayed page, no text read backwards); the service
+  equals the command line on 31 of 31 inputs (docproc, Markdown, `/describe`'s pages); `/describe` agrees with the
+  routing on every page (1,957 read here, 609 sent to the ATR). The engines: Docling misses 15 of 426,544 words of
+  the light engine and adds 2 %; `research`'s light engine writes the same docprocs as `test`'s on all 18 inputs.
+* **For ARUP-CAS/aiscr-docs-pipeline#22** (the hub's `docproc-1.1.plan.md`, T4): of this tool's `figure-text` words,
+  the ATR's whole-PDF answer lacks 32 % on 64 pages (19 % on 16 December); this tool's figure blocks, cropped, are
+  the probe's input. Positions (#20 point 3): the ATR's measured line boxes lie 0.5–2 pt from this tool's.
+* **No change to the tool.** Log: `plans/doc-schema-v2.plan.md`.
